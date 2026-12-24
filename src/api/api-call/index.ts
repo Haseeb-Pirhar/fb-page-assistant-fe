@@ -35,5 +35,6 @@ export const api = {
     request<Post>(`/posts/${id}`, "PATCH", { status, scheduledAt }),
   analytics: () => request<Analytics>("/analytics"),
   leads: () => request<Lead[]>("/leads"),
+  createLead: (name: string, message: string) => request<Lead>("/leads", "POST", { name, message }),
   draftReply: (id: string) => request<Lead>(`/leads/${id}/draft`, "POST"),
 };

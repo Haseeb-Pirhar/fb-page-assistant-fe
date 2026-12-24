@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Marcellus } from "next/font/google";
 import Navbar from "@/component/layout/navbar";
-import Footer from "./component/layout/footer";
+import Footer from "../component/layout/footer";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });

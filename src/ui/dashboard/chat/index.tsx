@@ -13,7 +13,11 @@ export default function ChatScreen() {
     try {
       const { reply } = await api.sendChat(message);
       setData((m) => [...(m ?? []), { role: "assistant", content: reply }]);
-    } catch (e) { setError((e as Error).message); }
+    } catch (e) {
+      setData((m) => (m ?? []).slice(0, -1));
+      setError((e as Error).message);
+      return false;
+    }
   }
   return (
     <Page title="AI Chat" error={error}>

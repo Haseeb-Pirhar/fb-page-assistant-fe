@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #3d1f3f;
+  --color-rose: #b8456b;
+  --color-blush: #f6dfe6;
+  --color-mist: #fbf8fb;
+  --font-display: var(--font-marcellus), serif;
+  --font-sans: var(--font-manrope), sans-serif;
+}
+
+body { @apply min-h-screen bg-mist font-sans text-plum antialiased; }
+h1, h2, h3 { @apply font-display; }
+input { @apply bg-white outline-none focus:ring-2 focus:ring-rose/50; }
+.petals { background: radial-gradient(at 15% 20%, #f6dfe6, transparent 55%), radial-gradient(at 85% 80%, #e9d3f0, transparent 50%); }

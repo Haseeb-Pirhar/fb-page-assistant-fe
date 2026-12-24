@@ -17,7 +17,8 @@ export function PostCard({ post, onMove }: { post: Post; onMove: (s: PostStatus,
       )}
       {post.status !== "published" && (
         <Button disabled={post.status === "approved" && !at}
-          onClick={() => onMove(next[post.status as keyof typeof next], at ? new Date(at).toISOString() : undefined)}>
+          onClick={() => onMove(next[post.status as keyof typeof next],
+            post.status === "approved" ? new Date(at).toISOString() : undefined)}>
           {labels[post.status as keyof typeof labels]}
         </Button>
       )}

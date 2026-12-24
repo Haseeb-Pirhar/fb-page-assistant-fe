@@ -3,14 +3,15 @@ import { useState } from "react";
 import { Button } from ".";
 
 export function TextAction({ placeholder, label, onSubmit, type = "text" }: {
-  placeholder: string; label: string; type?: string; onSubmit: (v: string) => Promise<void>;
+  placeholder: string; label: string; type?: string; onSubmit: (v: string) => Promise<void | false>;
 }) {
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   async function run() {
     if (!value.trim() || busy) return;
     setBusy(true);
-    try { await onSubmit(value.trim()); setValue(""); } finally { setBusy(false); }
+    // onSubmit returns false on failure, so the typed text is kept
+    try { if ((await onSubmit(value.trim())) !== false) setValue(""); } finally { setBusy(false); }
   }
   return (
     <div className="flex gap-2">
