@@ -22,6 +22,9 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
   return data as T;
 }
 
+
+
+
 export const api = {
   login: (password: string) => request<{ token: string }>("/auth/login", "POST", { password }),
   overview: () => request<Overview>("/dashboard/overview"),
@@ -33,8 +36,21 @@ export const api = {
   createPost: (content: string) => request<Post>("/posts", "POST", { content }),
   updatePost: (id: string, status: PostStatus, scheduledAt?: string) =>
     request<Post>(`/posts/${id}`, "PATCH", { status, scheduledAt }),
+    deletePost: (id: string) => request<{ ok: true }>(`/posts/${id}`, "DELETE"),
   analytics: () => request<Analytics>("/analytics"),
   leads: () => request<Lead[]>("/leads"),
   createLead: (name: string, message: string) => request<Lead>("/leads", "POST", { name, message }),
   draftReply: (id: string) => request<Lead>(`/leads/${id}/draft`, "POST"),
+  uploadImage: async (id: string, file: File) => {
+  const body = new FormData();
+  body.append("image", file);
+  const res = await fetch(`${BASE}/api/posts/${id}/image`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${getToken()}` },
+    body,
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(data?.error || `Upload error ${res.status}`);
+  return data as Post;
+},
 };
