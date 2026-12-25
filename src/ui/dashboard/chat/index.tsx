@@ -22,7 +22,7 @@ export default function ChatScreen() {
   return (
     <Page title="AI Chat" error={error}>
       <div className="space-y-3">{data?.map((m, i) => <MessageBubble key={i} message={m} />)}</div>
-      <TextAction placeholder="Command likhein..." label="Send" onSubmit={send} />
+      <TextAction placeholder="Type your message..." label="Send" onSubmit={send} />
     </Page>
   );
 }

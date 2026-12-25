@@ -12,7 +12,7 @@ export default function OverviewScreen() {
         <Stat label="Reach" value={data?.reach} />
       </div>
       <Card>
-        <h2 className="font-semibold">Aaj ke kaam</h2>
+        <h2 className="font-semibold"> Today&apos;s Tasks</h2>
         <ul className="list-disc pl-5">{data?.tasks.map((t) => <li key={t}>{t}</li>)}</ul>
       </Card>
     </Page>

@@ -61,10 +61,10 @@ export function PostCard({ post, onMove, onDelete }: Props) {
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-plum/10 pt-4">
           {confirming ? (
             <>
-              <span className="mr-auto text-sm font-semibold">Ye post delete karni hai?</span>
+              <span className="mr-auto text-sm font-semibold">Are you sure you want to delete this post?</span>
               <button disabled={busy} onClick={() => setConfirming(false)}
                 className="rounded-full border border-plum/20 px-4 py-2 text-sm">
-                Rehne dein
+                Keep it
               </button>
               <button disabled={busy} onClick={() => run(onDelete)}
                 className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">

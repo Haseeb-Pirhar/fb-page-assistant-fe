@@ -30,7 +30,7 @@ export default function PostsScreen() {
     <Page title="Posts" error={error}>
       <div className="rounded-2xl border border-plum/10 bg-white p-4">
         <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3}
-          placeholder="Naya draft likhein..." className="w-full resize-y bg-transparent outline-none" />
+          placeholder="Write a new post..." className="w-full resize-y bg-transparent outline-none" />
         <div className="flex items-center justify-between">
           <span className="text-sm opacity-50">{text.length} characters</span>
           <button onClick={save} disabled={saving || !text.trim()} className="btn !px-5 !py-2 text-sm">
@@ -61,7 +61,7 @@ export default function PostsScreen() {
       </MotionConfig>
 
       {shown?.length === 0 && (
-        <p className="py-8 text-center opacity-60">Yahan koi post nahi. Upar se naya draft banayein.</p>
+        <p className="py-8 text-center opacity-60">No posts available. Create your first post above.</p>
       )}
     </Page>
   );

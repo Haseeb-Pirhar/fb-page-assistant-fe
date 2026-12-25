@@ -10,11 +10,11 @@ export default function LeadsScreen() {
   const act = (p: Promise<unknown>) => p.then(reload).catch((e: Error) => setError(e.message));
   return (
     <Page title="Leads" error={error}>
-      <TextAction placeholder="Name: customer ka message" label="Add lead" onSubmit={async (v) => {
+      <TextAction placeholder="Name: customer message" label="Add lead" onSubmit={async (v) => {
         const [name, ...rest] = v.split(":");
         await act(api.createLead(name, rest.join(":")));
       }} />
-      {data?.length === 0 && <p className="opacity-60">Abhi koi lead nahi. Upar se pehli lead add karein.</p>}
+      {data?.length === 0 && <p className="opacity-60">No leads available. Add your first lead above.</p>}
       {data?.map((l) => <LeadCard key={l._id} lead={l} onDraft={() => act(api.draftReply(l._id))} />)}
     </Page>
   );
